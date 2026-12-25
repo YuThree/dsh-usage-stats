@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "platform": "painting-studio",
+  "platformDisplayName": "绘画平台 A",
+  "generator": "painting-studio/2.1.0",
+  "computedAt": "2026-11-01T15:00:00+08:00",
+  "project": {
+    "dshPath": "<absolute-path-to-your-dsh-workspace>",
+    "platformProjectId": "proj_123",
+    "title": "example-project"
+  },
+  "records": [
+    {
+      "recordId": "2026-11-01",
+      "periodStart": "2026-11-01T00:00:00+08:00",
+      "periodEnd": "2026-11-02T00:00:00+08:00",
+      "tokens": {
+        "input": 120000,
+        "output": 8000,
+        "cacheRead": 340000,
+        "cacheWrite": 0
+      },
+      "peakTokens": 210000,
+      "idleTokens": 258000,
+      "amount": {
+        "value": 12.34,
+        "currency": "CNY",
+        "peak": 9.1,
+        "idle": 3.24,
+        "basis": "painting-studio-pricing-v3"
+      },
+      "models": [
+        {
+          "name": "image-model-x",
+          "tokens": {
+            "input": 120000,
+            "output": 8000,
+            "cacheRead": 340000,
+            "cacheWrite": 0
+          },
+          "peakTokens": 210000,
+          "idleTokens": 258000
+        }
+      ]
+    },
+    {
+      "recordId": "2026-10-31",
+      "periodStart": "2026-10-31T00:00:00+08:00",
+      "periodEnd": "2026-11-01T00:00:00+08:00",
+      "samples": [
+        {
+          "time": "2026-10-31T10:12:00+08:00",
+          "input": 1200,
+          "output": 80,
+          "cacheRead": 3400,
+          "cacheWrite": 0
+        },
+        {
+          "time": "2026-10-31T21:40:00+08:00",
+          "input": 900,
+          "output": 60,
+          "cacheRead": 2600,
+          "cacheWrite": 0
+        }
+      ],
+      "amount": {
+        "value": 1.27,
+        "currency": "CNY",
+        "basis": "painting-studio-pricing-v3"
+      },
+      "tokens": {
+        "input": 2100,
+        "output": 140,
+        "cacheRead": 6000,
+        "cacheWrite": 0
+      }
+    }
+  ]
+}

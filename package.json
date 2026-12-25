@@ -1,0 +1,65 @@
+{
+	"name": "dsh-usage-stats",
+	"description": "Token usage heatmap, provider balances, and subscription quotas for the dsh web GUI (community edition)",
+	"version": "0.4.1",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/YuThree/dsh-usage-stats.git"
+	},
+	"homepage": "https://github.com/YuThree/dsh-usage-stats#readme",
+	"bugs": "https://github.com/YuThree/dsh-usage-stats/issues",
+	"keywords": [
+		"deepseek",
+		"harness",
+		"deepseek-harness",
+		"dsh",
+		"dsh-plugin",
+		"usage",
+		"balance",
+		"token-usage"
+	],
+	"engines": {
+		"dsh": "^0.3.0-rc.5"
+	},
+	"files": [
+		"lib/",
+		"cordis.patch.yml",
+		"docs/images/usage-panel.svg",
+		"README.md",
+		"LICENSE",
+		"SECURITY.md"
+	],
+	"type": "module",
+	"main": "lib/index.js",
+	"exports": {
+		".": "./lib/index.js",
+		"./client": "./lib/client.js",
+		"./usage": "./lib/usage.js",
+		"./package.json": "./package.json",
+		"./codebuddy-accounts": "./lib/codebuddy-accounts.js"
+	},
+	"dsh": {
+		"bundle": {
+			"patch": "./cordis.patch.yml"
+		},
+		"client": {
+			"platform": "web",
+			"inject": [
+				"@deepseek-ai/dsh-client-locale",
+				"@deepseek-ai/dsh-client-runtime",
+				"@deepseek-ai/dsh-client-ui-primitives"
+			]
+		}
+	},
+	"scripts": {
+		"check": "node --check lib/index.js && node --check lib/pricing.js && node --check lib/usage.js && node --check lib/balance.js && node --check lib/subscriptions.js && node --check lib/accounts.js && node --check lib/codebuddy-accounts.js && node --check lib/external.js && node --check lib/projects.js && node --check lib/client.js && node --check scripts/test-pricing.mjs && node --check scripts/validate-external.mjs && node --check scripts/test-route.mjs",
+		"test:pricing": "node scripts/test-pricing.mjs",
+		"validate:external": "node scripts/validate-external.mjs",
+		"test:route": "node scripts/test-route.mjs"
+	},
+	"devDependencies": {
+		"react": "^18.2.0",
+		"react-dom": "^18.2.0"
+	},
+	"license": "MIT"
+}
